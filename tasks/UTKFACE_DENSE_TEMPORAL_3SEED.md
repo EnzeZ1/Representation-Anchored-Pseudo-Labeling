@@ -1,9 +1,9 @@
-# SUPERSEDED — do not launch old UTKFace extra-batch experiment
+# SUPERSEDED — Q1 ONLY
 
-The original task to train 18 UTKFace Dense-FRONT / EVEN / BACK runs on top of full-strength dense supervision **does not target the current two experimental questions**.
+**No Q2 or UTKFace experiments are needed.** The current Codex task is:
 
-**Correct, current Codex task:** https://github.com/EnzeZ1/Representation-Anchored-Pseudo-Labeling/blob/experiments/utkface-dense-temporal-20261201/tasks/RSNA_DENSE_TUNING_AND_MATCHED_PLACEMENT.md
+https://github.com/EnzeZ1/Representation-Anchored-Pseudo-Labeling/blob/experiments/utkface-dense-temporal-20261201/tasks/RSNA_Q1_WELL_TUNED_DENSE_ONLY.md
 
-If already launched, preserve all existing artifacts; audit active jobs and prevent additional obsolete dispatch before any changes. **Do not stop the independently useful RSNA alpha sweep.** The new task covers a validation-tuned RSNA DENSE baseline and cross-method budget-matched RSNA EVEN placement controls.
+Continue the already-started RSNA 5% dense-alpha Phase A (`alpha=0.25,1.0`, seeds 0–2) and then run only needed Phase B held-out comparisons. Do not duplicate Q1 jobs. Pause any obsolete UTKFace queue; preserve existing logs and jobs unrelated to Q1.
 
-This file remains only to redirect older Codex prompts that reference it.
+This file is retained so older Codex prompts redirect to the corrected Q1-only task.
