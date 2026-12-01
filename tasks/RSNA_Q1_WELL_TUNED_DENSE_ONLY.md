@@ -1,4 +1,4 @@
-# Codex execution task — RSNA Q1: well-tuned DENSE baseline ONLY
+# Codex execution task — RSNA Q1: DENSE supervision-strength sensitivity ONLY
 
 **Supersedes all previous UTKFace dense-placement and RSNA Q1+Q2 instructions.**
 
@@ -10,7 +10,7 @@ Answer this single question with verified data:
 
 **Q2 is already answered with the completed RSNA fixed-budget FRONT/EVEN/BACK controls. Do NOT launch, rerun, extend, or reanalyze Q2 experiments.** No new UTKFace experiment, no Dense-FRONT/EVEN/BACK extra-batch experiment, and no additional alpha-independent timing/placement experiment.
 
-The goal is to **tune a conventional dense mixed-supervision baseline** on **RSNA Bone Age at 5% labels** and provide an accurate DENSE-vs-EVEN comparison. DENSE outperforming EVEN is entirely acceptable; report it plainly. Do not portray the theory-motivated low-alpha mass-matched DENSE as a pre-established tuned baseline.
+**Scientific framing — mandatory:** Our **DENSE is a proposed, theory-motivated temporal supervision allocation**, not an off-the-shelf method or a conventional baseline. At the fixed nominal supervised mass (alpha = 71/1348), DENSE tests the hypothesis that **small, frequent supervision** can outperform **infrequent full-strength anchors** (EVEN). The reviewer's phrase *'well-tuned dense baseline'* is a request for an additional comparator/sensitivity test, **not a reclassification of our original DENSE as a pre-existing baseline**. The new alpha=0.25/1.0 runs vary total supervised coefficient mass, so interpret them as **supervision-strength sensitivity / validation-selected DENSE variants**, NOT fixed-mass mechanistic evidence. Report DENSE outperforming EVEN plainly, without mistaking different labeled exposure for a controlled placement effect.
 
 ## 0. First inspect running jobs; reuse rather than duplicate
 
@@ -34,7 +34,7 @@ At step `t`: `L_t = L_u(t) + alpha * L_s(t)` for **all** `t=0..1347`; verify `L_
 
 - Collect 0.25 and 1.0 results for seeds 0,1,2 (12 existing Phase A runs) and compatible historical `alpha=71/1348` results if usable.
 - Select the best alpha **from validation MAE aggregated over seeds 0,1,2**, separately for each backbone if needed. Do **not** select using test metrics.
-- To justify calling the comparator **well-tuned**, examine the validation trend. If the optimum is on the grid boundary and GPU/budget permit, consider a small *predeclared* extension on the relevant side (e.g. `alpha=2.0` if 1.0 wins, or `alpha=0.1` if the lower end wins); execute only when scientifically warranted and avoid uncontrolled sweeps. Report clearly whether additional tuning was performed and the finite candidates explored. It is not necessary to launch extra grid points solely for appearance.
+- To address the reviewer's tuning request, examine the validation trend **as a separate coefficient-sensitivity analysis**, not as a test of the fixed-mass hypothesis. If the optimum is on the grid boundary and GPU/budget permit, consider a small *predeclared* extension on the relevant side (e.g. `alpha=2.0` if 1.0 wins, or `alpha=0.1` if the lower end wins); execute only when scientifically warranted and avoid uncontrolled sweeps. Report clearly whether additional tuning was performed and the finite candidates explored. It is not necessary to launch extra grid points solely for appearance.
 - Produce alpha-by-backbone-by-seed validation results, mean ± SD and precise configuration compatibility notes.
 
 ## 2. Phase B — frozen-alpha held-out paired comparison
@@ -53,7 +53,7 @@ Reply with:
 1. **Real operational status:** which Phase A jobs are running/completed/failed, host, physical GPU, PID and log path; which obsolete UTK/Q2 queues were disabled, whether any obsolete training processes are still running. Never claim to have launched/stopped anything without verification.
 2. **Validation tuning matrix:** backbone × alpha × seed; mean ± SD, selected alpha, candidate-grid boundary caveat; avoid cherry-picking.
 3. **Frozen Phase B matrix:** backbone × seed × alpha × chosen validation epoch × DENSE MAE × compatible EVEN MAE; paired test differences/CI where available.
-4. **Direct short answer:** whether the tuned dense baseline beats EVEN and by how much on paired comparable RSNA runs; distinguish pending from final, and state labeled-exposure limitation.
+4. **Direct short answer to reviewer Q1:** report the validation-selected DENSE variant and whether it beats EVEN on comparable paired RSNA runs. State explicitly that this **supplementary tuning analysis** changes nominal supervised mass and labeled exposure relative to sparse EVEN, while the previously reported weak DENSE (alpha=71/1348) is the separate **theory-motivated fixed-mass hypothesis test**. Distinguish pending from final.
 5. Source git SHA, source+config hashes, exact run commands, output roots and artifact inventory.
 
 Use existing local server repositories and private data. Do not overwrite other experiments, publish confidential datasets or checkpoints to this **public** GitHub repository, or leak private review content. If you have no access to remote GPU hosts, report the blocker explicitly and provide reproducible launch commands; never pretend you executed them.
