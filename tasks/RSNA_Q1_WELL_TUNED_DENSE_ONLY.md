@@ -34,7 +34,7 @@ At step `t`: `L_t = L_u(t) + alpha * L_s(t)` for **all** `t=0..1347`; verify `L_
 
 - Collect 0.25 and 1.0 results for seeds 0,1,2 (12 existing Phase A runs) and compatible historical `alpha=71/1348` results if usable.
 - Select the best alpha **from validation MAE aggregated over seeds 0,1,2**, separately for each backbone if needed. Do **not** select using test metrics.
-- To address the reviewer's tuning request, examine the validation trend **as a separate coefficient-sensitivity analysis**, not as a test of the fixed-mass hypothesis. If the optimum is on the grid boundary and GPU/budget permit, consider a small *predeclared* extension on the relevant side (e.g. `alpha=2.0` if 1.0 wins, or `alpha=0.1` if the lower end wins); execute only when scientifically warranted and avoid uncontrolled sweeps. Report clearly whether additional tuning was performed and the finite candidates explored. It is not necessary to launch extra grid points solely for appearance.
+- Treat this as a bounded, pre-specified supervised-coefficient sensitivity check, NOT an open-ended hyperparameter search: use the historical mass-matched `alpha=71/1348` (only if config-compatible) and the already-running `alpha=0.25,1.0` settings. **Do not launch alpha=2.0, alpha=0.1 or any additional alpha values.** Select the best of the evaluated candidates using validation only. If `alpha=1.0` is best at the upper boundary, report it explicitly as **best among evaluated alpha values**, not a global optimum. Proceed directly to Phase B.
 - Produce alpha-by-backbone-by-seed validation results, mean ± SD and precise configuration compatibility notes.
 
 ## 2. Phase B — frozen-alpha held-out paired comparison
