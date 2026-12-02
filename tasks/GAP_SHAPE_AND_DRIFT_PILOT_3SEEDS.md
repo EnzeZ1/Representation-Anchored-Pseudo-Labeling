@@ -2,6 +2,8 @@
 
 ## Goal: IMPLEMENT AND LAUNCH, not just write a plan
 
+> **Part A trajectory clarification (2026-12-02):** Please also read [tasks/PART_A_TRAJECTORY_WAVEFORM_CLARIFICATION.md](./PART_A_TRAJECTORY_WAVEFORM_CLARIFICATION.md). The primary Part A deliverable is an **actual per-step supervised-reference-loss trajectory with anchor markers**, not merely a mean gap-drift table. Inspect existing before/after anchor logs first; if intra-gap measurements are unavailable, do not invent curves or launch reruns without further approval. Do not disturb ongoing runs.
+
 Test whether the **shape of supervision gaps** matters when labeled coverage and training budget are held fixed. Compare local irregularity (JITTERED-EVEN) and *front-heavy / back-heavy smoothed inverse-square anchor density* on **UTKFace 5%** and **RSNA Bone Age 5%**. Add lightweight **supervised-reference-loss drift diagnostics** so we can study *how* schedules differ, not only their final MAE.
 
 This is a new exploratory experiment. It is **NOT** a dense-alpha sweep, NOT a new UCVME experiment, NOT the prior extra-batch Dense-FRONT/EVEN/BACK design, and NOT a request to restart prior experiments. Do not mention submission IDs, private reviews, manuscript text, or protected datasets in GitHub.
