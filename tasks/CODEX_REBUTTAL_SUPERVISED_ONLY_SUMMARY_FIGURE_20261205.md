@@ -1,5 +1,19 @@
 # Codex task — Summarize Reviewer 1 supervised-only controls into one paper-ready figure (2026-12-05)
 
+## Latest final visual direction — use LINE PLOTS, no bars (supersedes all prior bar/hatch directions)
+
+The researcher has rejected the overlapping vertical bar charts entirely. **Redraw the existing verified two-panel supervised-only rebuttal summary as a clean LINE/PLOT-with-markers figure.** This latest direction supersedes all earlier instructions about stacked/overlapping bars, hatched fills, slashes, thick hatches, and bar outlines.
+
+- Both panels remain side by side in a landscape `figure*`-suitable PDF/PNG. Horizontal axis: four datasets at 5% in (a); UTKFace label ratio 1%, 10%, 20% in (b). Vertical axis in BOTH: mean of *paired per-seed* relative test-MAE change (%) with a horizontal dashed y=0 reference; negative=improvement. Same y units and limits for both panels.
+- **ResNet-50 = BLUE dashed line with square point markers; DINOv2-S/14 = RED dashed line with circular point markers.** No bar patches, no shaded/bar confidence ranges. Lines connect only to guide the reader across the discrete conditions; panel (a)'s categorical dataset order is not a meaningful continuous variable or trend.
+- Put population SD from the three paired percentage changes as compact **blue `±x.x%` and red `±y.y%` text labels close to each respective point**, positioned to avoid collisions, not as error bars. Show the actual paired-effect mean in the point coordinates (not mean MAE percentages). Preserve all values and source records unchanged.
+- Use a light paper-friendly background, slim gray gridlines, good typographic hierarchy, accessible blue/red contrast, clean legend. Main-text figure at full width readable in AISTATS two-column layout. Consider point/label overlap at IMDB-WIKI and at the 1%/10% ratios; inspect generated raster and vector renders manually.
+- Panel (a) may say '6/8 setting means worsen'; panel (b) may say '18/18 seed pairs improve'. Do not claim supervised-only training never helps or make statistically significant claims from n=3.
+- Export refreshed `supervised_only_rebuttal_summary.pdf`, `.png`, source plotting script, caption and ready-to-paste LaTeX. Keep verified data, original experiments, oversampling.pdf, manuscript and all queue/processes unchanged. Reproduce figure from saved audit snapshot; NO training or inference.
+
+The user previewed a line-plot prototype on 2026-12-05; the specification above represents their latest preference. **Do not produce another bar chart.**
+
+
 ## Final style tweak — approved by researcher (supersedes conflicting earlier styling)
 
 **Keep the most recent two-panel VERTICAL bar chart design.** Both models use the **same hatch/slash direction**, not opposite directions, to prevent crossed diagonal lines in the overlapped regions. For example, apply `hatch='//'` to BOTH ResNet-50 and DINOv2-S/14 (never `'///'` versus `'\\\\'`). Increase the hatch line weight slightly, e.g. `matplotlib.rcParams['hatch.linewidth'] = 1.4` or 1.5, and use moderately spaced, visible hatches rather than densely packed stripes. This is the researcher's latest explicit correction.
