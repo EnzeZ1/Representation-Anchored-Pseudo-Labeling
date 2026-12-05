@@ -1,5 +1,13 @@
 # Codex task — Summarize Reviewer 1 supervised-only controls into one paper-ready figure (2026-12-05)
 
+## Latest researcher clarification — execute this narrowed deliverable first
+
+**The immediate goal is ONLY the supervision-quantity part of Section 4.3, up to `\\input{tables/density}`.** Keep the user's existing `figures/oversampling.pdf`, its caption, the complete **"Oversampling is not the Answer"** paragraph, and `tables/density` UNCHANGED. Produce one **new** figure from completed Reviewer 1 rebuttal-era **supervised-only** controls, positioned conceptually **after the existing oversampling paragraph and before `\\input{tables/density}`**. Do not edit the manuscript; output a ready-to-paste LaTeX figure snippet and a 2–3 sentence neutral bridge.
+
+The figure should make clear that supervised-only recycling **is not a sufficient explanation for the gains from combining labeled and unlabeled learning**. Do not falsely claim that supervision/recycling has no value: some UTKFace 1/10/20% settings improved in all paired comparisons. Treat the existing oversampling figure as a complementary **matched-exposure supervised-only vs SSR comparison**; your new figure should focus on the **breadth and heterogeneity of supervised-only results**, not replot the same UTKFace 5% bars. Verify provenance/compatibility before any cross-figure claim.
+
+**No other Paper 1 writing or plots now:** do not produce JITTER/POWER spacing tables, density rewrites, cross-method placement figures, or RSNA seed waveforms; those will be handled separately. Do not wait for SimRegMatch. Deliver a readable single AISTATS/ICML-style vector PDF, PNG, underlying verified paired data and concise caption, as requested in the rest of this task. The researcher wants the actual image built on their research server, not another planning-only answer. If an evidence source is inaccessible, say exactly which and produce the defensible subset rather than guessing.
+
 ## User request
 
 The researcher will **keep the existing Section 4.3 oversampling PDF and its current paragraph exactly as written**. They want **one additional concise, publication-quality figure** summarizing the earlier AISTATS Reviewer 1 rebuttal experiments on **supervised-only training vs recycled labeled exposure** to show that supervised-only exposure **does not adequately explain all SSR improvements**. Then Section 4.3 transitions into the larger focus: supervision allocation, existing `\input{tables/density}`, and **only one main-text high-resolution dynamics image `figures/rsna_seed1.pdf`**. RSNA seed0 and seed2 plots and verbose results will be moved to Appendix by the researcher. Do **not** regenerate or overwrite their already-acquired `rsna_seed0.pdf`, `rsna_seed1.pdf`, `rsna_seed2.pdf`.
