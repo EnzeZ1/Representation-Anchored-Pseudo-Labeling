@@ -1,5 +1,18 @@
 # Codex task — Summarize Reviewer 1 supervised-only controls into one paper-ready figure (2026-12-05)
 
+## Final style tweak — approved by researcher (supersedes conflicting earlier styling)
+
+**Keep the most recent two-panel VERTICAL bar chart design.** Both models use the **same hatch/slash direction**, not opposite directions, to prevent crossed diagonal lines in the overlapped regions. For example, apply `hatch='//'` to BOTH ResNet-50 and DINOv2-S/14 (never `'///'` versus `'\\\\'`). Increase the hatch line weight slightly, e.g. `matplotlib.rcParams['hatch.linewidth'] = 1.4` or 1.5, and use moderately spaced, visible hatches rather than densely packed stripes. This is the researcher's latest explicit correction.
+
+Preserve all other latest requirements:
+- ResNet-50 BLUE and DINOv2-S/14 RED, with pale transparent/white interiors and **equal bar width and fully shared X center** per category.
+- Thin dashed bar OUTLINES if needed; no solid-filled bars; same hatch orientation for both.
+- Each backbone's SD is written as **colored text (blue ±x% / red ±y%) immediately above the bar group** with no SD/error bars drawn on the columns. Keep endpoint markers only if they improve clarity.
+- Two panels: four datasets at 5% and UTKFace 1/10/20%. Y axis is mean **paired relative MAE change (%)**, negative improves; n=3, population SD from saved paired percentages, no data changes.
+- Export a verified, publication-ready vector `supervised_only_rebuttal_summary.pdf` and PNG, update plotting script, caption and preview, all in the same isolated new-result directory. Inspect actual overlaps and legends: **no visually crossed slashes**.
+- No training, no inference, no queue changes and no original manuscript/oversampling figure edits.
+
+
 ## Latest researcher clarification — execute this narrowed deliverable first
 
 **The immediate goal is ONLY the supervision-quantity part of Section 4.3, up to `\\input{tables/density}`.** Keep the user's existing `figures/oversampling.pdf`, its caption, the complete **"Oversampling is not the Answer"** paragraph, and `tables/density` UNCHANGED. Produce one **new** figure from completed Reviewer 1 rebuttal-era **supervised-only** controls, positioned conceptually **after the existing oversampling paragraph and before `\\input{tables/density}`**. Do not edit the manuscript; output a ready-to-paste LaTeX figure snippet and a 2–3 sentence neutral bridge.
