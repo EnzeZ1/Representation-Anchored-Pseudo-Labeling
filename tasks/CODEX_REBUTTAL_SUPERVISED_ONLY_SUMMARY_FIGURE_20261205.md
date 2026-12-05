@@ -8,6 +8,20 @@ The figure should make clear that supervised-only recycling **is not a sufficien
 
 **No other Paper 1 writing or plots now:** do not produce JITTER/POWER spacing tables, density rewrites, cross-method placement figures, or RSNA seed waveforms; those will be handled separately. Do not wait for SimRegMatch. Deliver a readable single AISTATS/ICML-style vector PDF, PNG, underlying verified paired data and concise caption, as requested in the rest of this task. The researcher wants the actual image built on their research server, not another planning-only answer. If an evidence source is inaccessible, say exactly which and produce the defensible subset rather than guessing.
 
+## Latest visual specification — FINAL override (researcher revision)
+
+The researcher has **replaced** the prior dark-solid-R50 / pale-hatched-DINO / category-colored styling. This new visual specification takes precedence over ALL earlier conflicting figure-style instructions in this task. Retain the original verified scientific data and two-panel statistical meaning, but **redraw the figure** as follows:
+
+1. **Vertical bar chart**, not horizontal bars. Panel (a) categories: UTKFace, IMDB-WIKI, RSNA, CheXchoNet (5%); panel (b): UTKFace 1%, 10%, 20%. Both panels share the same Y metric, mean of per-seed paired relative MAE changes (%), negative = improvement, with horizontal zero baseline.
+2. **Color by backbone only** across BOTH panels: **ResNet-50 BLUE** and **DINOv2-S/14 RED/ORANGE**. Do not assign category-specific colors.
+3. **Both backbone bars use dashed outlines and light diagonal hatching (no solid opaque blocks).** At each category, the R50 and DINO bar rectangles have **exactly equal widths** and are **co-centered on the same X position** (fully overlaid, not side-by-side); translucent/transparent fills must make both outlines and endpoints visible. Use distinct hatch directions if useful. Draw a blue R50 endpoint square and red DINO endpoint circle for close values.
+4. **NO graphical standard deviation/error-bar whiskers/caps.** Instead, place readable color-matched **SD text** above each category bar group: one BLUE `±x.x%` (R50 paired-percentage SD), one RED `±y.y%` (DINO paired-percentage SD). Values come from the original validated n=3 paired relative MAE changes, **population SD (ddof=0)**, not SD of raw MAEs or percent change of aggregate mean. The labels should be high enough not to overlap endpoints and must not be mistaken for the bar means.
+5. Keep the plot sparse, clean, publication-ready (AISTATS two-column full-width, vector PDF + hi-res PNG), with neutral grid and legible legends. Do not add decorative error bars or colored bars of varying thickness.
+6. If desired, use the latest researcher-approved *layout reference* (not a substitute for the source dataset): paired blue/red vertical overlaid hatched bars, two side-by-side panels, SD annotations above each category. Verify all values against the existing CSV and inspect PDF/PNG renders.
+
+Regenerate `supervised_only_rebuttal_summary.pdf`, `supervised_only_rebuttal_summary.png`, `figure_source.py`, figure snippet and caption in a new safe revision directory or via confirmed overwrite of only the NEW derived report outputs. Preserve every original source/experimental artifact and old oversampling figure unchanged. No GPU training, inference, or manuscript edits. English outputs only.
+
+
 ## Final researcher-approved figure redesign — supersedes earlier figure-layout guidance
 
 **The researcher reviewed figure previews and explicitly approved a VERTICAL BAR CHART, not a horizontal bar chart.** Implement this specific design and replace the *newly generated supervised-only summary figure* in the isolated report directory; **never overwrite historical study artifacts, the original `oversampling.pdf`, or the manuscript**. Keep all verified data, raw CSV, source provenance, and pair-level statistics.
