@@ -1,5 +1,24 @@
 # Codex task — Summarize Reviewer 1 supervised-only controls into one paper-ready figure (2026-12-05)
 
+## NEWEST researcher request — combine existing oversampling panel + two line panels (supersedes standalone-figure layout)
+
+**Final requested deliverable:** A single integrated **THREE-PANEL** paper figure that includes the researcher's original `\includegraphics[width=0.9\linewidth]{figures/oversampling.pdf}` visualization plus the TWO verified supervised-only line panels already produced. Prepare one combined vector PDF and a high-resolution PNG, e.g. `supervision_quantity_three_panel.pdf/.png`, and a ready-to-paste `figure*` LaTeX snippet with one integrated caption. Do NOT edit the manuscript, existing `figures/oversampling.pdf`, or original scientific results. Keep existing standalone two-panel figure/source available too; new composite should be separately named.
+
+**FIRST locate the original oversampling PNG and verify it is the same Figure 7 as the manuscript's `figures/oversampling.pdf`.** Search the actual research-server paper/worktree directories, including the already-reported candidate `figures/oversampling_control_utkface_5pct.png` (and its corresponding `.pdf`), and any `figures/oversampling.png`. Use the real source, compare figure visually, inspect file hashes/metadata, and report exact absolute path. Do NOT guess from filename alone. If the PNG is missing but the matching original vector PDF exists, export a faithful high-resolution PNG preview *from that PDF* in the isolated output directory; preserve the source PDF. Prefer **the original vector PDF** when constructing the final combined PDF to retain vector quality. If neither is located, use an explicitly labeled empty placeholder **only for the missing panel** and report the unresolved source; never fabricate/reconstruct its data or silently substitute a different oversampling plot.
+
+The combined figure should contain:
+- **(a) Original matched-exposure oversampling control, unchanged in content.** Preserve its four settings, labels, legends, numbers, proportions and original style. Crop only excess whitespace if needed. This panel compares supervised-only and SSR+Interaction in its own native test MAE units, not percentage relative change.
+- **(b) Four datasets at 5%:** mean paired per-seed relative MAE change (%), BLUE dashed line/squares for ResNet-50 and RED dashed line/circles for DINOv2-S/14, zero horizontal reference, colored `±SD%` annotations (n=3).
+- **(c) UTKFace at 1/10/20%:** SAME metric/color/line/SD conventions as (b). Reuse verified paired data/CSV; no test reruns.
+- **No bars, no hatching.** This latest request supersedes earlier 2-panel-only and all bar/hatch designs. Do not connect the original oversampling results into the percentage-change lines, pool distinct protocol families, or imply identical controls across panels.
+
+**Layout:** One cohesive `figure*` suitable for a 2-column AISTATS/ICML paper. A three-column row is acceptable ONLY if all native oversampling labels, points, SD annotations and caption text remain readable at `\textwidth`. Otherwise prefer panel (a) above and (b)/(c) side-by-side below, or another compact legible 3-panel arrangement. Visually inspect both raster and PDF render after scaling to paper width, align panel labels (a)/(b)/(c), tidy borders and legend duplication. Preserve the original oversampling chart's values and visual meaning; don't claim its axes use the same quantity as (b)/(c).
+
+**Caption idea (adapt after verifying original figure):** "Supervision quantity controls. (a) Matched-exposure supervised-only and labeled–unlabeled interaction on UTKFace 5%. (b) Paired relative MAE changes from supervised-only recycling across four datasets at 5% labels. (c) Corresponding changes across UTKFace labeling ratios. Negative changes indicate improvement in (b,c); colored annotations show population SD over three seeds. Panels come from distinct control campaigns and are not pooled."
+
+Deliver files in a fresh/isolated report directory, with figure-generation code, original PNG/PDF absolute location and SHA256, verified input CSV source, caption and exact `\includegraphics[width=\textwidth]{figures/supervision_quantity_three_panel.pdf}` snippet. Report completed outputs and any blockers in English. No training, inference, rescheduling, old-asset overwrite or manuscript edits.
+
+
 ## Latest final visual direction — use LINE PLOTS, no bars (supersedes all prior bar/hatch directions)
 
 The researcher has rejected the overlapping vertical bar charts entirely. **Redraw the existing verified two-panel supervised-only rebuttal summary as a clean LINE/PLOT-with-markers figure.** This latest direction supersedes all earlier instructions about stacked/overlapping bars, hatched fills, slashes, thick hatches, and bar outlines.
