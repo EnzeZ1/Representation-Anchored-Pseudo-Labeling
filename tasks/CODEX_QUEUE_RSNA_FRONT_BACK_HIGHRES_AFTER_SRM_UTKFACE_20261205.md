@@ -1,5 +1,8 @@
 # Codex execution task — Queue RSNA FRONT/BACK high-resolution runs after current SRM and UTKFace high-res
 
+> **PRIORITY OVERRIDE (2026-12-06):** The researcher's latest instruction is to place **mass-matched DENSE-EVEN high-resolution for RSNA and UTKFace (6 keys total)** at **PRIORITY 0 for all future dispatches**, ahead of this FRONT/BACK task and any not-yet-started other training. See `tasks/CODEX_PRIORITY0_MASS_MATCHED_DENSE_EVEN_HIGHRES_RSNA_UTKFACE_20261206.md`. **Do not interrupt currently running trainers.** Preserve this task's FRONT/BACK scientific scope and downstream ordering; its older priority statements are superseded to the extent they conflict with PRIORITY 0.
+
+
 ## Latest researcher instruction (2026-12-05)
 
 **Place the missing RSNA Plain FRONT/BACK high-resolution trajectories into the research queue as the NEXT priority AFTER the currently running SimRegMatch (SRM) and UTKFace high-resolution jobs.** The user explicitly says SRM and UTKFace high-res are currently being run; recheck live jobs rather than assume earlier stale audits describing SRM as queued still apply.
