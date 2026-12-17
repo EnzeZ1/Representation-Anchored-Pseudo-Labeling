@@ -82,3 +82,27 @@ Describe how the signed total changes relative to lag 0, including adverse effec
 Maintain a private English report under `reports/utk_supervision_pulse_replay_20261217/REPORT.md` with the live seed × epoch × anchor ledger, exact commands, provenance, integrity checks, runtime paths, compute and peak memory. Save machine-readable branch MAEs, per-fork paired contrasts, target differences, seed summaries and validation plots. Show total response over time with the native gap marked and both replay contrasts alongside the fixed-target state contrasts. Use a common zero line and show individual seeds.
 
 Conclude separately for each question. How long is a single pulse detectable, and what changes when only future targets are exchanged? Report null or adverse results plainly. Distinguish planned, running, blocked and verified completed work. Keep code and artifacts in an isolated operational worktree and private runtime. No automatic follow-up experiments or public result uploads.
+
+## 8. Choose one or two figures for every finding
+
+Apply this section to the private report from both diagnostics, including any findings already written. This is a reporting update only. If training is underway, leave it running and use its existing outputs. If results are already available, work from those files without restarting training, changing the analysis plan or running inference.
+
+1. Read the report and inventory each distinct empirical finding, including null, adverse and mixed outcomes. Give each a short ID and a one-sentence statement supported by the measurements. The two research questions can yield several findings each.
+2. Inspect existing plots and their source tables first. For each finding, select **one primary figure** that directly shows the relevant comparison. Add **at most one companion figure** only when it answers a distinct question, such as whether the aggregate pattern holds across seeds. A clearly identified panel of a shared figure may serve multiple findings. Explain the choice in one sentence. Avoid redundant plots, decorative images and cherry-picked examples.
+3. If existing plots are inadequate, generate the missing figure from validated saved measurements with a reproducible script. Use only the matched observations relevant to the claim. Mark unsupported claims as pending or unsupported and name the missing evidence. Never substitute illustrative data, a schematic or a different experiment for empirical evidence.
+
+### Candidate comparisons
+
+Choose according to the observed results. These are examples, not predetermined findings.
+
+| Question behind a finding | Primary figure | Optional companion |
+| --- | --- | --- |
+| How long does the effect last? | Plot signed validation MAE difference E_B − E_A at the measured lags, with a zero line, lag 18 highlighted and the first skipped native anchor at lag 19 or 20 marked by schedule. | Paired lag-0 and lag-18 contrasts by seed, or an epoch breakdown if the finding concerns training stage. |
+| Do subsequent targets carry the effect? | Show E_B − E_C and E_D − E_A on the same scale over lag, labeled by receiver state. | At lag 18, show the two target effects for each seed alongside the measured self-replay error in the same units. |
+| Does the initial state still matter with targets fixed? | Compare E_B − E_D and E_C − E_A over lag, labeled by the tape held fixed. | Show the two valid decompositions from Section 6 at lag 18 with signed components and their common total. Avoid percentages. |
+
+### Deliver the figures with the findings
+
+- In the private `REPORT.md`, place each selected figure or a precise panel link immediately below the finding. Add a compact index mapping finding ID and statement to the primary figure, optional companion, selection rationale and source table/script. Cover every reported finding and flag any gaps explicitly.
+- Keep captions self-contained. State the comparison, units, sign, included seed and fork counts, and any uncertainty or missing data. Show individual seeds and follow Section 6 for aggregation. Mark actual measurements and distinguish the deliberately extended U-only interval. Keep null effects visible.
+- Save linked PNG previews and vector PDFs for generated plots in the private report's `figures/` directory. Retain the plotting command and source data references. Render and inspect each selection at report size, check all links, and verify plotted values, signs and captions against the tables. Return the private report path and finding-to-figure index to the researcher. Do not publish results or modify the manuscript.
